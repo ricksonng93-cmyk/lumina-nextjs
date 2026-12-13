@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Phone, Mail, MapPin } from "lucide-react";
 import Container from "@/app/components/ui/Container";
 import ContactForm from "@/app/components/contact/ContactForm";
+import SocialLinks from "@/app/components/ui/SocialLinks";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -45,7 +46,8 @@ export default function ContactPage() {
               </p>
             </div>
 
-            {/* Right: contact info — clean bordered list */}
+            {/* Right: contact info — clean bordered list, then social networks */}
+            <div>
             <div className="border border-border rounded-2xl overflow-hidden divide-y divide-border">
               {CONTACT_ITEMS.map((item) => (
                 <a
@@ -70,6 +72,13 @@ export default function ContactPage() {
                   Équipe à Paris et à Brazzaville
                 </span>
               </div>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="text-[10px] uppercase tracking-widest text-muted">
+                suivez-nous
+              </p>
+              <SocialLinks tone="light" />
+            </div>
             </div>
           </div>
         </Container>

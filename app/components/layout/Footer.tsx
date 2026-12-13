@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin, CheckCircle2, Shield } from "lucide-react";
 import Image from "next/image";
+import SocialLinks from "@/app/components/ui/SocialLinks";
 
 const NAV_SERVICES = [
   { href: "/expertises",              label: "Expertises" },
@@ -75,6 +76,7 @@ export default function Footer() {
             <span className="inline-flex items-center gap-1.5 text-xs text-white/40">
               <Shield size={12} /> Données protégées
             </span>
+            <SocialLinks tone="dark" className="mt-4 -ml-3" />
           </div>
 
           {/* Col 2 — Services */}
