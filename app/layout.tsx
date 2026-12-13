@@ -5,6 +5,7 @@ import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
 import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
 import ScrollInit from "@/app/components/ui/ScrollInit";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 const pjs = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -41,12 +42,32 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "LUMINA Creative Group",
+  url: "https://lumina-cg.com",
+  logo: "https://lumina-cg.com/icon-512.png",
+  email: "contact@lumina-cg.com",
+  telephone: "+242 06 912 13 11",
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+242 06 912 13 11", email: "contact@lumina-cg.com", contactType: "customer service" },
+    { "@type": "ContactPoint", telephone: "+242 06 739 38 74", contactType: "customer service" },
+  ],
+  sameAs: SOCIAL_LINKS.map(({ href }) => href),
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fr" className={pjs.variable}>
       <body className="font-sans bg-surface text-ink antialiased">
+        <script
+          type="application/ld+json"
+          // JSON-LD statique, sans donnée utilisateur ; « < » échappé par précaution.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
         <a href="#main-content" className="skip-link">Aller au contenu principal</a>
         <Header />
         <main id="main-content">{children}</main>
