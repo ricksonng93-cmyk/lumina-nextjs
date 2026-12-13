@@ -49,7 +49,8 @@ const organizationJsonLd = {
   url: "https://lumina-cg.com",
   logo: "https://lumina-cg.com/icon-512.png",
   email: "contact@lumina-cg.com",
-  telephone: "+242 06 912 13 11",
+  // Téléphones uniquement dans contactPoint : un « telephone » au premier niveau
+  // fait aussi classer le bloc en LocalBusiness par Google, qui réclame alors une adresse.
   contactPoint: [
     { "@type": "ContactPoint", telephone: "+242 06 912 13 11", email: "contact@lumina-cg.com", contactType: "customer service" },
     { "@type": "ContactPoint", telephone: "+242 06 739 38 74", contactType: "customer service" },
