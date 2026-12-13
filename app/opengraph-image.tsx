@@ -34,11 +34,15 @@ export default function Image() {
       >
         {/* Top-left: brand */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          {/* LUMINA signe — exact app icon */}
-          <svg width="56" height="56" viewBox="0 0 48 48" style={{ flexShrink: 0 }}>
-            <rect width="48" height="48" rx="12" fill="#0F172A"/>
-            <path d="M14.5 11v22.2h19" fill="none" stroke="white" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"/>
-            <path d="M27.6 17.6v-4.2M33.6 20.2l3-3M30.8 26.4h4.8" fill="none" stroke="white" strokeWidth="2.6" strokeLinecap="round"/>
+          {/* LUMINA icône sombre — même dessin que public/logos/lumina-icone-sombre.svg */}
+          <svg width="72" height="72" viewBox="0 0 48 48" style={{ flexShrink: 0 }}>
+            <rect width="48" height="48" fill="#0F172A"/>
+            <g transform="translate(4.8 4.8) scale(0.8)">
+              <circle cx="24" cy="24" r="21.7" fill="none" stroke="#FFFFFF" strokeWidth="1"/>
+              <path d="M16.8 14.3v19.4h12.1" fill="none" stroke="#FFFFFF" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round"/>
+              <circle cx="24" cy="24" r="1" fill="#FFFFFF"/>
+              <path d="M28.8 16.8l2.45-2.4M28.8 20.15l4-2M28.8 23.5h3.95" fill="none" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round"/>
+            </g>
           </svg>
           <span style={{ fontSize: '26px', fontWeight: 600, color: '#0F172A', letterSpacing: '-0.02em' }}>
             LUMINA Creative Group
