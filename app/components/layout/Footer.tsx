@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Phone, Mail, MapPin, CheckCircle2, Shield } from "lucide-react";
-import Logo from "@/app/components/ui/Logo";
+import Image from "next/image";
+import SocialLinks from "@/app/components/ui/SocialLinks";
 
 const NAV_SERVICES = [
   { href: "/expertises",              label: "Expertises" },
@@ -56,7 +57,18 @@ export default function Footer() {
 
           {/* Col 1 — Brand */}
           <div>
-            <Logo variant="mono" className="mb-4 text-white" />
+            <Link href="/" aria-label="LUMINA Creative Group, accueil" className="mb-4 inline-flex items-center gap-3">
+              <Image
+                src="/logos/lumina-logo-fond-sombre.svg"
+                alt=""
+                width={56}
+                height={56}
+                aria-hidden
+              />
+              <span className="font-semibold text-[1.15rem] leading-none tracking-[0.1em] uppercase select-none">
+                LUMINA
+              </span>
+            </Link>
             <p className="text-white/60 text-sm leading-relaxed mb-4">
               Nous auditons, concevons, construisons et maintenons les outils
               numériques des écoles, des administrations et des entreprises.
@@ -64,6 +76,7 @@ export default function Footer() {
             <span className="inline-flex items-center gap-1.5 text-xs text-white/40">
               <Shield size={12} /> Données protégées
             </span>
+            <SocialLinks tone="dark" className="mt-4 -ml-3" />
           </div>
 
           {/* Col 2 — Services */}

@@ -5,6 +5,7 @@ import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
 import WhatsAppButton from "@/app/components/layout/WhatsAppButton";
 import ScrollInit from "@/app/components/ui/ScrollInit";
+import { SOCIAL_LINKS } from "@/lib/social";
 
 const pjs = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -31,10 +32,30 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "LUMINA Creative Group",
+  url: "https://lumina-cg.com",
+  logo: "https://lumina-cg.com/icon-512.png",
+  email: "contact@lumina-cg.com",
+  // Téléphones uniquement dans contactPoint : un « telephone » au premier niveau
+  // fait aussi classer le bloc en LocalBusiness par Google, qui réclame alors une adresse.
+  contactPoint: [
+    { "@type": "ContactPoint", telephone: "+242 06 912 13 11", email: "contact@lumina-cg.com", contactType: "customer service" },
+    { "@type": "ContactPoint", telephone: "+242 06 739 38 74", contactType: "customer service" },
+  ],
+  sameAs: SOCIAL_LINKS.map(({ href }) => href),
 };
 
 export default function RootLayout({
@@ -43,6 +64,11 @@ export default function RootLayout({
   return (
     <html lang="fr" className={pjs.variable}>
       <body className="font-sans bg-surface text-ink antialiased">
+        <script
+          type="application/ld+json"
+          // JSON-LD statique, sans donnée utilisateur ; « < » échappé par précaution.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+        />
         <a href="#main-content" className="skip-link">Aller au contenu principal</a>
         <Header />
         <main id="main-content">{children}</main>
